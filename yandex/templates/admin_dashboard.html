@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - Uzbtaxi</title>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <p><b>Uzbtaxi Balans:</b> {{ uzb.balance }} so‘m</p>
+    <a href="{% url 'logout' %}">Chiqish</a>
+
+    <h2>Customers</h2>
+    <ul>
+        {% for c in customers %}
+            <li>{{ c.user.username }} - {{ c.phone }}</li>
+        {% empty %}
+            <li>Customer yo‘q</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Drivers</h2>
+    <ul>
+        {% for d in drivers %}
+            <li>{{ d.user.username }} - {{ d.phone }}</li>
+        {% empty %}
+            <li>Driver yo‘q</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

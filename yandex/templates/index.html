@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uzbtaxi - Login</title>
+</head>
+<body>
+    <h2>Uzbtaxi tizimiga kirish</h2>
+    {% if messages %}
+        {% for m in messages %}
+            <p style="color:red">{{ m }}</p>
+        {% endfor %}
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <label>Login:</label>
+        <input type="text" name="username" required><br><br>
+
+        <label>Parol:</label>
+        <input type="password" name="password" required><br><br>
+
+        <label>Rolni tanlang:</label>
+        <select name="role">
+            <option value="customer">Customer</option>
+            <option value="driver">Driver</option>
+            <option value="admin">Admin</option>
+        </select><br><br>
+
+        <button type="submit">Kirish</button>
+    </form>
+</body>
+</html>

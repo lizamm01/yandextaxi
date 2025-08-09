@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver Panel - Uzbtaxi</title>
+</head>
+<body>
+    <h1>Driver Dashboard</h1>
+    <a href="{% url 'logout' %}">Chiqish</a>
+
+    <h2>Yangi buyurtmalar</h2>
+    <ul>
+        {% for o in orders %}
+            <li>
+                #{{ o.id }} - {{ o.start_point }} → {{ o.finish_point }} ({{ o.price }} so‘m)
+                <a href="{% url 'accept_order' o.id %}">Qabul qilish</a>
+            </li>
+        {% empty %}
+            <li>Yangi buyurtma yo‘q</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Mening buyurtmalarim</h2>
+    <ul>
+        {% for o in current_orders %}
+            <li>
+                #{{ o.id }} - {{ o.start_point }} → {{ o.finish_point }} ({{ o.status }})
+                {% if o.status == 'on_the_way' %}
+                    <a href="{% url 'complete_order' o.id %}">Tugatish</a>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>Buyurtma yo‘q</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+tml>
